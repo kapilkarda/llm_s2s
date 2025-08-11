@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Chat Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status {
+      margin: 10px 0;
+      color: #666;
+    }
+    .audio-container {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎤 Speak to AI Voice Assistant</h2>
+  <div id="status">Click Start to begin recording</div>
+  <button id="start">Start Recording</button>
+  <button id="stop" disabled>Stop Recording</button>
+  <p>Total recorded: <p id="totalRecordedSeconds"></p></p>
+  <p>Total time taken for response: <p id="totalTimeTaken"></p></p>
+  <div class="audio-container">
+    <audio id="audioPlayer" controls></audio>
+  </div>
+
+  <script>
+    let socket;
+    let audioContext;
+    let audioStream;
+    let source;
+    let pcmNode;
+    let audioQueue = [];
+    let isPlaying = false;
+    let recordingTimer = null;
+    let recordingStartTime = null;
+    let timeTakenStartTime = null;
+    const TARGET_SAMPLE_RATE = 16000;  // Target sample rate for STT
+
+    // Function to resample audio data
+    async function resampleAudio(audioData, originalSampleRate, targetSampleRate) {
+        // Only resample if the rates are different
+        if (originalSampleRate === targetSampleRate) {
+            console.log('No resampling needed - sample rates match');
+            return audioData;
+        }
+
+        console.log(`Resampling from ${originalSampleRate}Hz to ${targetSampleRate}Hz`);
+        console.log(`Input data length: ${audioData.length} samples`);
+        
+        const offlineContext = new OfflineAudioContext(
+            1, // mono
+            Math.ceil(audioData.length * targetSampleRate / originalSampleRate), // output length
+            targetSampleRate
+        );
+        
+        const buffer = offlineContext.createBuffer(1, audioData.length, originalSampleRate);
+        buffer.getChannelData(0).set(audioData);
+        
+        const source = offlineContext.createBufferSource();
+        source.buffer = buffer;
+        source.connect(offlineContext.destination);
+        source.start();
+        
+        const resampledBuffer = await offlineContext.startRendering();
+        const resampledData = resampledBuffer.getChannelData(0);
+        
+        console.log(`Output data length: ${resampledData.length} samples`);
+        return resampledData;
+    }
+
+    // Initialize WebSocket connection when page loads
+    function initializeWebSocket() {
+      if (!socket || socket.readyState === WebSocket.CLOSED) {
+        var wsUrl = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
+        wsUrl += window.location.host + '/v1/ws/audio';
+        socket = new WebSocket(wsUrl);
+        socket.binaryType = 'arraybuffer';
+
+        socket.onopen = () => {
+          updateStatus('Connected. Ready to start recording...');
+          document.getElementById('start').disabled = false;
+        };
+
+        socket.onerror = (event) => {
+          updateStatus('Connection error. Please refresh the page.');
+          cleanup();
+        };
+
+        socket.onclose = () => {
+          updateStatus('Connection closed. Please refresh the page.');
+          cleanup();
+        };
+
+        socket.onmessage = (event) => {
+          if (timeTakenStartTime != null){
+            let timeTakenStopTime = Date.now();
+            document.getElementById('totalTimeTaken').innerText = `${(timeTakenStopTime - timeTakenStartTime) / 1000} seconds`
+            timeTakenStartTime = null
+          }
+          const audioBlob = new Blob([event.data], { type: 'audio/wav' });
+          audioQueue.push(audioBlob);
+          // Only play if not recording and not already playing
+          if (!isPlaying && document.getElementById('stop').disabled) {
+            playNextAudio();
+          }
+        };
+      }
+    }
+
+    // Call initializeWebSocket when page loads
+    window.onload = initializeWebSocket;
+
+    function updateStatus(message) {
+      console.log(message);
+      document.getElementById('status').textContent = message;
+    }
+
+    async function cleanup() {
+      if (audioStream) {
+        audioStream.getTracks().forEach(track => track.stop());
+        audioStream = null;
+      }
+      if (audioContext) {
+        await audioContext.close();
+        audioContext = null;
+      }
+      source = null;
+      pcmNode = null;
+      audioQueue = [];
+      isPlaying = false;
+    }
+
+    function playNextAudio() {
+      if (audioQueue.length > 0 && !isPlaying) {
+        isPlaying = true;
+        const audioBlob = audioQueue.shift();
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audioPlayer = document.getElementById('audioPlayer');
+        
+        audioPlayer.onended = () => {
+          isPlaying = false;
+          URL.revokeObjectURL(audioUrl);
+          playNextAudio();
+        };
+
+        audioPlayer.src = audioUrl;
+        audioPlayer.play();
+        updateStatus('Playing response...');
+      } else if (audioQueue.length === 0) {
+        updateStatus('Ready for next input');
+      }
+    }
+
+    document.getElementById('start').onclick = async () => {
+        try {
+            recordingStartTime = Date.now();
+            document.getElementById('totalRecordedSeconds').innerText = ""
+            document.getElementById('totalTimeTaken').innerText = ""
+            updateStatus('Starting recording...');
+            
+            // Stop any playing audio and clear queue
+            const audioPlayer = document.getElementById('audioPlayer');
+            audioPlayer.pause();
+            audioPlayer.src = '';
+            audioQueue = [];
+            isPlaying = false;
+            
+            if (!socket || socket.readyState !== WebSocket.OPEN) {
+                updateStatus('Reconnecting...');
+                initializeWebSocket();
+                return;
+            }
+
+            // Send recording start control message
+            const startControl = new Uint8Array([1]); // 1 for start
+            socket.send(startControl.buffer);
+
+            // Get audio stream with preferred settings, but accept any sample rate
+            audioStream = await navigator.mediaDevices.getUserMedia({ 
+                audio: {
+                    channelCount: 1,   // Mono
+                    echoCancellation: true,
+                    noiseSuppression: true
+                } 
+            });
+            
+            // Create audio context and check actual sample rate
+            audioContext = new AudioContext();
+            const actualSampleRate = audioContext.sampleRate;
+            console.log(`Actual AudioContext sample rate: ${actualSampleRate}Hz`);
+            
+            // Load and initialize the AudioWorklet
+            await audioContext.audioWorklet.addModule('/v1/static/pcm-processor.js');
+            
+            // Create audio processing chain
+            source = audioContext.createMediaStreamSource(audioStream);
+            pcmNode = new AudioWorkletNode(audioContext, 'pcm-processor');
+
+            // Handle PCM data from the worklet
+            pcmNode.port.onmessage = async ({ data: channelData }) => {
+                if (socket && socket.readyState === WebSocket.OPEN) {
+                    try {
+                        // Resample the audio data using the actual sample rate
+                        const resampledData = await resampleAudio(
+                            channelData,
+                            actualSampleRate,
+                            TARGET_SAMPLE_RATE
+                        );
+
+                        // Convert Float32 to Int16 with proper scaling
+                        const int16 = new Int16Array(resampledData.length);
+                        for (let i = 0; i < resampledData.length; i++) {
+                            // Clamp between -1 and 1, then scale to 16-bit
+                            const s = Math.max(-1, Math.min(1, resampledData[i]));
+                            int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                        }
+                        // Send raw PCM data
+                        socket.send(int16.buffer);
+                    } catch (error) {
+                        console.error('Error processing audio:', error);
+                    }
+                }
+            };
+
+            // Connect the audio processing chain
+            source.connect(pcmNode);
+            pcmNode.connect(audioContext.destination);
+
+            document.getElementById('start').disabled = true;
+            document.getElementById('stop').disabled = false;
+            updateStatus('Recording...');
+        } catch (error) {
+            updateStatus('Error: ' + error.message);
+            cleanup();
+        }
+    };
+
+    document.getElementById('stop').onclick = async () => {
+      try {
+        updateStatus('Stopping...');
+        let recordingStopTime = Date.now();
+        document.getElementById('totalRecordedSeconds').innerText = `${(recordingStopTime - recordingStartTime) / 1000} seconds`
+        recordingStartTime = null
+        // Send recording stop control message
+        const stopControl = new Uint8Array([0]); // 0 for stop
+        socket.send(stopControl.buffer);
+        timeTakenStartTime = Date.now();
+        await cleanup();
+        document.getElementById('start').disabled = false;
+        document.getElementById('stop').disabled = true;
+        updateStatus('Ready to start again');
+        
+        // Start playing any queued audio responses
+        if (audioQueue.length > 0) {
+          playNextAudio();
+        }
+      } catch (error) {
+        updateStatus('Error stopping: ' + error.message);
+      }
+    };
+  </script>
+</body>
+</html>

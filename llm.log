@@ -1,0 +1,259 @@
+nohup: ignoring input
+INFO 08-09 15:24:13 [__init__.py:235] Automatically detected platform cuda.
+INFO 08-09 15:24:15 [api_server.py:1755] vLLM API server version 0.10.0
+INFO 08-09 15:24:15 [cli_args.py:261] non-default args: {'host': '0.0.0.0', 'model': 'meta-llama/Meta-Llama-3-8B-Instruct', 'tokenizer': 'meta-llama/Meta-Llama-3-8B-Instruct', 'trust_remote_code': True, 'max_model_len': 8192, 'gpu_memory_utilization': 0.5}
+INFO 08-09 15:24:23 [config.py:1604] Using max model len 8192
+INFO 08-09 15:24:23 [config.py:2434] Chunked prefill is enabled with max_num_batched_tokens=2048.
+INFO 08-09 15:24:29 [__init__.py:235] Automatically detected platform cuda.
+INFO 08-09 15:24:30 [core.py:572] Waiting for init message from front-end.
+INFO 08-09 15:24:30 [core.py:71] Initializing a V1 LLM engine (v0.10.0) with config: model='meta-llama/Meta-Llama-3-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Meta-Llama-3-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config={}, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=meta-llama/Meta-Llama-3-8B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"max_capture_size":512,"local_cache_dir":null}
+INFO 08-09 15:24:32 [parallel_state.py:1102] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+WARNING 08-09 15:24:32 [topk_topp_sampler.py:59] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 08-09 15:24:32 [gpu_model_runner.py:1843] Starting to load model meta-llama/Meta-Llama-3-8B-Instruct...
+INFO 08-09 15:24:32 [gpu_model_runner.py:1875] Loading model from scratch...
+INFO 08-09 15:24:33 [cuda.py:290] Using Flash Attention backend on V1 engine.
+INFO 08-09 15:24:33 [weight_utils.py:296] Using model weights format ['*.safetensors']
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:03,  1.30s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.30it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.04s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.19s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.12s/it]
+
+INFO 08-09 15:24:38 [default_loader.py:262] Loading weights took 4.57 seconds
+INFO 08-09 15:24:38 [gpu_model_runner.py:1892] Model loading took 14.9596 GiB and 5.128321 seconds
+INFO 08-09 15:24:49 [backends.py:530] Using cache directory: /home/deepak/.cache/vllm/torch_compile_cache/522be92b58/rank_0_0/backbone for vLLM's torch.compile
+INFO 08-09 15:24:49 [backends.py:541] Dynamo bytecode transform time: 10.45 s
+INFO 08-09 15:24:57 [backends.py:161] Directly load the compiled graph(s) for dynamic shape from the cache, took 7.720 s
+INFO 08-09 15:24:58 [monitor.py:34] torch.compile takes 10.45 s in total
+INFO 08-09 15:24:59 [gpu_worker.py:255] Available KV cache memory: 3.58 GiB
+INFO 08-09 15:24:59 [kv_cache_utils.py:833] GPU KV cache size: 29,312 tokens
+INFO 08-09 15:24:59 [kv_cache_utils.py:837] Maximum concurrency for 8,192 tokens per request: 3.58x
+Capturing CUDA graph shapes:   0%|          | 0/67 [00:00<?, ?it/s]Capturing CUDA graph shapes:   3%|▎         | 2/67 [00:00<00:04, 15.85it/s]Capturing CUDA graph shapes:   6%|▌         | 4/67 [00:00<00:03, 16.13it/s]Capturing CUDA graph shapes:   9%|▉         | 6/67 [00:00<00:03, 16.65it/s]Capturing CUDA graph shapes:  12%|█▏        | 8/67 [00:00<00:03, 16.63it/s]Capturing CUDA graph shapes:  15%|█▍        | 10/67 [00:00<00:03, 16.65it/s]Capturing CUDA graph shapes:  18%|█▊        | 12/67 [00:00<00:03, 16.94it/s]Capturing CUDA graph shapes:  21%|██        | 14/67 [00:00<00:03, 17.02it/s]Capturing CUDA graph shapes:  24%|██▍       | 16/67 [00:00<00:02, 17.05it/s]Capturing CUDA graph shapes:  27%|██▋       | 18/67 [00:01<00:02, 17.71it/s]Capturing CUDA graph shapes:  30%|██▉       | 20/67 [00:01<00:02, 18.01it/s]Capturing CUDA graph shapes:  33%|███▎      | 22/67 [00:01<00:02, 18.33it/s]Capturing CUDA graph shapes:  36%|███▌      | 24/67 [00:01<00:02, 18.61it/s]Capturing CUDA graph shapes:  39%|███▉      | 26/67 [00:01<00:02, 18.88it/s]Capturing CUDA graph shapes:  42%|████▏     | 28/67 [00:01<00:02, 18.91it/s]Capturing CUDA graph shapes:  45%|████▍     | 30/67 [00:01<00:01, 18.74it/s]Capturing CUDA graph shapes:  48%|████▊     | 32/67 [00:01<00:01, 18.85it/s]Capturing CUDA graph shapes:  52%|█████▏    | 35/67 [00:01<00:01, 19.70it/s]Capturing CUDA graph shapes:  57%|█████▋    | 38/67 [00:02<00:01, 20.07it/s]Capturing CUDA graph shapes:  60%|█████▉    | 40/67 [00:02<00:01, 19.98it/s]Capturing CUDA graph shapes:  63%|██████▎   | 42/67 [00:02<00:01, 19.87it/s]Capturing CUDA graph shapes:  67%|██████▋   | 45/67 [00:02<00:01, 19.41it/s]Capturing CUDA graph shapes:  72%|███████▏  | 48/67 [00:02<00:00, 19.90it/s]Capturing CUDA graph shapes:  76%|███████▌  | 51/67 [00:02<00:00, 20.00it/s]Capturing CUDA graph shapes:  81%|████████  | 54/67 [00:02<00:00, 20.22it/s]Capturing CUDA graph shapes:  85%|████████▌ | 57/67 [00:03<00:00, 20.43it/s]Capturing CUDA graph shapes:  90%|████████▉ | 60/67 [00:03<00:00, 20.92it/s]Capturing CUDA graph shapes:  94%|█████████▍| 63/67 [00:03<00:00, 21.10it/s]Capturing CUDA graph shapes:  99%|█████████▊| 66/67 [00:03<00:00, 21.31it/s]Capturing CUDA graph shapes: 100%|██████████| 67/67 [00:03<00:00, 19.25it/s]
+INFO 08-09 15:25:03 [gpu_model_runner.py:2485] Graph capturing finished in 4 secs, took 0.53 GiB
+INFO 08-09 15:25:03 [core.py:193] init engine (profile, create kv cache, warmup model) took 24.93 seconds
+INFO 08-09 15:25:04 [loggers.py:141] Engine 000: vllm cache_config_info with initialization after num_gpu_blocks is: 1832
+WARNING 08-09 15:25:04 [config.py:1528] Default sampling parameters have been overridden by the model's Hugging Face generation config recommended from the model creator. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+INFO 08-09 15:25:04 [serving_responses.py:89] Using default chat sampling params from model: {'temperature': 0.6, 'top_p': 0.9}
+INFO 08-09 15:25:04 [serving_chat.py:122] Using default chat sampling params from model: {'temperature': 0.6, 'top_p': 0.9}
+INFO 08-09 15:25:04 [serving_completion.py:77] Using default completion sampling params from model: {'temperature': 0.6, 'top_p': 0.9}
+INFO 08-09 15:25:04 [api_server.py:1818] Starting vLLM API server 0 on http://0.0.0.0:8000
+INFO 08-09 15:25:04 [launcher.py:29] Available routes are:
+INFO 08-09 15:25:04 [launcher.py:37] Route: /openapi.json, Methods: HEAD, GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /docs, Methods: HEAD, GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /redoc, Methods: HEAD, GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /health, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /load, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /ping, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /ping, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /tokenize, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /detokenize, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/models, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /version, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/responses, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/responses/{response_id}, Methods: GET
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/responses/{response_id}/cancel, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/chat/completions, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/completions, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/embeddings, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /pooling, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /classify, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /score, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/score, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/audio/transcriptions, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/audio/translations, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /rerank, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v1/rerank, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /v2/rerank, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /scale_elastic_ep, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /is_scaling_elastic_ep, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /invocations, Methods: POST
+INFO 08-09 15:25:04 [launcher.py:37] Route: /metrics, Methods: GET
+INFO:     Started server process [3272119]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO 08-09 15:25:22 [chat_utils.py:473] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INFO 08-09 15:25:22 [logger.py:41] Received request chatcmpl-e85209aa4cb340cba888032d0ebe983d: prompt: '<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nYou are a helpful assistant that generates short, natural spoken responses for direct Text-to-Speech output. \nDo not include greetings, meta commentary, or instructions. \nRespond in conversational language that sounds natural when spoken aloud. \nLimit the response to 100 tokens or fewer.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHey, how are you?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n', params: SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.7, top_p=0.9, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], include_stop_str_in_output=False, ignore_eos=False, max_tokens=100, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, truncate_prompt_tokens=None, guided_decoding=None, extra_args=None), prompt_token_ids: None, prompt_embeds shape: None, lora_request: None.
+INFO:     127.0.0.1:51036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO 08-09 15:25:22 [async_llm.py:269] Added request chatcmpl-e85209aa4cb340cba888032d0ebe983d.
+INFO 08-09 15:25:24 [loggers.py:122] Engine 000: Avg prompt throughput: 7.7 tokens/s, Avg generation throughput: 1.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+INFO 08-09 15:25:33 [logger.py:41] Received request chatcmpl-91c813ce56bf4bd0939b6b17998ed1f3: prompt: '<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nYou are a helpful assistant that generates short, natural spoken responses for direct Text-to-Speech output. \nDo not include greetings, meta commentary, or instructions. \nRespond in conversational language that sounds natural when spoken aloud. \nLimit the response to 100 tokens or fewer.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWhat are your hobbies?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n', params: SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.7, top_p=0.9, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], include_stop_str_in_output=False, ignore_eos=False, max_tokens=100, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, truncate_prompt_tokens=None, guided_decoding=None, extra_args=None), prompt_token_ids: None, prompt_embeds shape: None, lora_request: None.
+INFO:     127.0.0.1:60576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO 08-09 15:25:33 [async_llm.py:269] Added request chatcmpl-91c813ce56bf4bd0939b6b17998ed1f3.
+INFO 08-09 15:25:34 [loggers.py:122] Engine 000: Avg prompt throughput: 7.6 tokens/s, Avg generation throughput: 3.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 41.8%
+INFO 08-09 15:25:44 [loggers.py:122] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 41.8%
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     142.93.5.228:55400 - "GET / HTTP/1.1" 404 Not Found
+INFO:     142.93.5.228:55408 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     3.134.148.59:36740 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.134.148.59:36748 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     13.86.115.189:44362 - "GET / HTTP/1.1" 404 Not Found
+INFO:     205.210.31.141:62594 - "GET / HTTP/1.1" 404 Not Found
+INFO:     147.185.132.118:63616 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     198.235.24.64:58126 - "GET / HTTP/1.1" 404 Not Found
+INFO:     148.113.213.23:43702 - "GET / HTTP/1.1" 404 Not Found
+INFO:     185.247.137.95:37689 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     216.218.206.69:46064 - "GET / HTTP/1.1" 404 Not Found
+INFO:     216.218.206.89:8171 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     216.218.206.121:22637 - "GET /?format=json HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.121:45812 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.121:36154 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.121:36188 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     87.120.191.6:47356 - "GET / HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:39176 - "GET / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:39198 - "GET /nice%20ports%2C/Trinity.txt.bak HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:39228 - "OPTIONS / HTTP/1.0" 404 Not Found
+INFO:     139.144.52.241:39238 - "OPTIONS / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:42682 - "GET /devicedesc.xml HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:42712 - "GET /Portal0000.htm HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42766 - "GET /cgi-mod/header_logo.cgi?size=big HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42768 - "GET /.git/HEAD HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42738 - "POST /sdk HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42728 - "GET / HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42754 - "GET /main.php HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42764 - "GET /rest/applinks/1.0/manifest HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42784 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42800 - "GET /admin.cgi HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42816 - "GET /confluence/rest/applinks/1.0/manifest HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42770 - "GET /__Additional HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42830 - "GET /login.php HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42844 - "GET /api/v2/about HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42878 - "GET /CFIDE/componentutils/ HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42876 - "GET /dniapi/userInfos HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42894 - "GET /ise/img/rm-logo_small.png HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:53994 - "GET /webui HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54038 - "GET /Portal/Portal.mwsl HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54054 - "GET /Account/Login HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54068 - "GET /docs/cplugError.html/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54118 - "GET /webui HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54132 - "GET /user HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54142 - "GET /?=PHPE9568F36-D428-11d2-A769-00AA001ACF42 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54164 - "GET /geoserver/web/wicket/bookmarkable/org.geoserver.web.AboutGeoServerPage HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54152 - "GET /health HTTP/1.1" 200 OK
+INFO:     139.144.52.241:54178 - "GET /%2BCSCOE%2B/logon.html HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54184 - "GET /api/v1/check-version HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54198 - "GET /nmaplowercheck1754818336 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54218 - "GET /HNAP1 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54250 - "GET /helpdesk/WebObjects/Helpdesk.woa HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54266 - "GET /api/server/version HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54290 - "GET /server-status HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54320 - "GET /language/en-GB/en-GB.xml HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54330 - "GET /versa/login HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54342 - "GET /p/login/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54366 - "GET /api/version HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54370 - "GET /portal/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54398 - "GET /apps/zxtm/login.cgi HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54412 - "GET /info.asp HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54428 - "GET /cgi-bin/param.cgi?get_device_conf HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54440 - "GET /ext-js/app/common/zld_product_spec.js HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:42722 - "GET / HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54448 - "GET /login/login.html HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54454 - "GET /allversions HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54460 - "GET /versions HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54474 - "GET /xml/info.xml HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54484 - "GET /r-seenet/index.php HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54508 - "GET /api/vip/i18n/api/v2/translation/products/vRNIUI/versions/1 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54528 - "GET /c/login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54560 - "GET /WebApp/js/UI_String.js HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54592 - "GET /officescan/console/html/localization.js HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54606 - "GET /IPCamDesc.xml HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54612 - "GET /api/v1.0/environment HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54628 - "GET /cslu/v1/core/conf HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54638 - "GET /kylin/ HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54668 - "GET /CHANGELOG.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54712 - "GET /admin/reports/updates HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54726 - "GET /dashboard/ HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54750 - "GET / HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54758 - "GET /pom.xml HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54778 - "GET /webportal.cgi HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54786 - "GET /workplace/home.action HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54844 - "GET /pandora_console/ HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54856 - "GET /centreon/api/latest/platform/versions HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     139.144.52.241:54876 - "GET /api/v3/meta HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54902 - "GET /am_bin/amlogin HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54918 - "GET /geoserver/web/ HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:54920 - "GET /system/version/current HTTP/1.1" 404 Not Found
+INFO:     139.144.52.241:57148 - "GET / HTTP/1.1" 404 Not Found
+INFO:     206.168.34.210:47920 - "GET / HTTP/1.1" 404 Not Found
+INFO:     206.168.34.210:33038 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.210:42784 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.210:46278 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     198.235.24.150:58812 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     192.241.251.208:53142 - "GET / HTTP/1.1" 404 Not Found
+INFO:     192.241.251.208:53158 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     165.227.17.81:48982 - "GET / HTTP/1.1" 404 Not Found
+INFO:     71.6.158.166:58734 - "GET / HTTP/1.1" 404 Not Found
+INFO:     71.6.158.166:58966 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     206.189.67.51:42242 - "GET / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     45.43.33.218:56145 - "GET / HTTP/1.1" 404 Not Found
+INFO:     134.209.252.218:50828 - "GET / HTTP/1.1" 404 Not Found
+INFO:     134.209.252.218:50840 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     205.210.31.74:63692 - "GET / HTTP/1.1" 404 Not Found
+INFO:     103.203.57.20:50684 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.2:46074 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.5:62817 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.197.9:2205 - "GET /?format=json HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.

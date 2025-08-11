@@ -1,0 +1,39 @@
+nohup: ignoring input
+INFO:     Started server process [3272088]
+INFO:     Waiting for application startup.
+[0;93m2025-08-09 15:23:15.858926263 [W:onnxruntime:, transformer_memcpy.cc:83 ApplyImpl] 28 Memcpy nodes are added to the graph torch_jit for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2025-08-09 15:23:15.881306458 [W:onnxruntime:, session_state.cc:1280 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2025-08-09 15:23:15.881348108 [W:onnxruntime:, session_state.cc:1282 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+cuda
+INFO:     223.178.213.232:0 - "GET / HTTP/1.1" 200 OK
+INFO:     223.178.213.232:0 - "WebSocket /ws/audio" [accepted]
+INFO:     connection open
+INFO:     connection closed
+recording stopped
+Joined audio chunks
+Trancription:  Hey, how are you?
+I'm doing well,
+ thanks for asking!
+recording stopped
+Joined audio chunks
+Trancription:  What are your hobbies?
+I don't have personal hobbies,
+ but I'm designed to assist and provide information on a wide range of topics.
+ I can chat about hobbies,
+ though!
+ Do you have a favorite hobby?
+INFO:     110.224.122.225:0 - "GET / HTTP/1.1" 200 OK
+INFO:     110.224.122.225:0 - "WebSocket /ws/audio" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     106.207.214.126:0 - "WebSocket /ws/audio" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     106.207.230.67:0 - "WebSocket /ws/audio" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     49.36.103.103:0 - "WebSocket /ws/audio" [accepted]
+INFO:     connection open
+INFO:     connection closed
